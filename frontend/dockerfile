@@ -1,0 +1,16 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+
+# Jika package.json belum ada (install pertama kali), baris ini akan skip error
+RUN npm install || true 
+
+COPY . .
+
+# Expose port
+EXPOSE 3000
+
+# Jalankan mode dev
+CMD ["npm", "run", "dev"]
